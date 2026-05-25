@@ -290,7 +290,7 @@ public class Message {
     public String getMessage()     { return message; }
     public String getMessageHash() { return messageHash; }
 
-    // ── Array getters (for testing) ───────────────────────────────────────────────
+    // ── Array getters (for testing)
     public static int getMessageCount()         { return messageCount; }
     public static String getMessageIDAt(int i)  { return messageIDs[i]; }
     public static String getRecipientAt(int i)  { return recipients[i]; }
