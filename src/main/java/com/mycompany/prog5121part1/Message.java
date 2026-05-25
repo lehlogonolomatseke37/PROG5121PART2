@@ -37,12 +37,12 @@ public class Message {
         this.messageHash = createMessageHash();
     }
 
-    // ── 1. checkMessageID ────────────────────────────────────────────────────────
+    //  1. checkMessageID
     public boolean checkMessageID() {
         return messageID != null && messageID.length() <= 10;
     }
 
-    // ── 2. checkRecipientCell ────────────────────────────────────────────────────
+    //  2. checkRecipientCell 
     public String checkRecipientCell() {
         if (recipient != null && recipient.length() <= 10 && recipient.startsWith("+")) {
             return "Cell phone number successfully captured.";
@@ -51,7 +51,7 @@ public class Message {
                "Please correct the number and try again.";
     }
 
-    // ── 3. createMessageHash ─────────────────────────────────────────────────────
+    //  3. createMessageHash 
     public String createMessageHash() {
         String idPrefix  = (messageID != null && messageID.length() >= 2) ? messageID.substring(0, 2) : messageID;
         String[] words   = message.trim().split("\\s+");
@@ -61,7 +61,7 @@ public class Message {
         return hash.toUpperCase();
     }
 
-    // ── 4. sentMessage ───────────────────────────────────────────────────────────
+    //  4. sentMessage 
     public String sentMessage(Scanner scanner) {
         System.out.println("\nWhat would you like to do with this message?");
         System.out.println("1) Send Message");
@@ -90,7 +90,7 @@ public class Message {
         }
     }
 
-    // ── 5. printMessages — Display Message Report ─────────────────────────────────
+    //  5. printMessages — Display Message Report 
     public static String printMessages() {
         if (messageCount == 0) {
             return "No messages have been sent.";
@@ -107,12 +107,12 @@ public class Message {
         return sb.toString().trim();
     }
 
-    // ── 6. returnTotalMessages ────────────────────────────────────────────────────
+    //  6. returnTotalMessages 
     public static int returnTotalMessages() {
         return totalMessagesSent;
     }
 
-    // ── 7. getLongestMessage — Display details for the longest message ────────────
+    //  7. getLongestMessage — Display details for the longest message 
     public static String getLongestMessage() {
         if (messageCount == 0) {
             return "No messages sent yet.";
@@ -130,7 +130,7 @@ public class Message {
                "Hash     : " + messageHashes[longestIndex];
     }
 
-    // ── 8. searchByRecipient — Search array for messages to a recipient ───────────
+    //  8. searchByRecipient — Search array for messages to a recipient 
     public static String searchByRecipient(String targetRecipient) {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < messageCount; i++) {
@@ -145,7 +145,7 @@ public class Message {
         return sb.toString().trim();
     }
 
-    // ── 9. deleteByHash — Delete message using message Hash ──────────────────────
+    //  9. deleteByHash — Delete message using message Hash 
     public static String deleteByHash(String hash) {
         for (int i = 0; i < messageCount; i++) {
             if (messageHashes[i].equalsIgnoreCase(hash)) {
@@ -170,7 +170,7 @@ public class Message {
         return "Message not found.";
     }
 
-    // ── 10. saveMessagesToJSON — persist sent messages to JSON file ───────────────
+    //  10. saveMessagesToJSON — persist sent messages to JSON file 
     public static void saveMessagesToJSON() {
         try (FileWriter fw = new FileWriter(JSON_FILE)) {
             fw.write("[\n");
@@ -190,7 +190,7 @@ public class Message {
         }
     }
 
-    // ── 11. loadMessagesFromJSON — read JSON file into arrays and display ─────────
+    //  11. loadMessagesFromJSON — read JSON file into arrays and display 
     public static String loadMessagesFromJSON() {
         StringBuilder display = new StringBuilder();
         messageCount     = 0;
@@ -233,7 +233,7 @@ public class Message {
         return display.length() > 0 ? display.toString().trim() : "No stored messages found in file.";
     }
 
-    // ── 12. checkMessageLength (static) ──────────────────────────────────────────
+    // 12. checkMessageLength (static) 
     public static String checkMessageLength(String message) {
         if (message == null || message.length() > 250) {
             int excess = (message == null ? 0 : message.length()) - 250;
@@ -242,14 +242,14 @@ public class Message {
         return "Message ready to send.";
     }
 
-    // ── 13. storeMessage ─────────────────────────────────────────────────────────
+    //  13. storeMessage 
     public void storeMessage() {
         System.out.println("Message stored: { ID: " + messageID +
                            ", To: " + recipient +
                            ", Message: " + message + " }");
     }
 
-    // ── Reset (used in unit tests) ────────────────────────────────────────────────
+    //  Reset (used in unit tests)
     public static void resetTotalMessages() {
         totalMessagesSent = 0;
         messageCount      = 0;
@@ -261,7 +261,7 @@ public class Message {
         }
     }
 
-    // ── Private helpers ───────────────────────────────────────────────────────────
+    //  Private helpers 
     private String generateMessageID() {
         Random rand = new Random();
         long id = (long) (rand.nextDouble() * 9_000_000_000L) + 1_000_000_000L;
