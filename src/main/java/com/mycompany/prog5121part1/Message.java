@@ -284,13 +284,13 @@ public class Message {
         return obj.substring(quote1 + 1, quote2);
     }
 
-    // ── Getters ──────────────────────────────────────────────────────────────────
+    // Getters
     public String getMessageID()   { return messageID; }
     public String getRecipient()   { return recipient; }
     public String getMessage()     { return message; }
     public String getMessageHash() { return messageHash; }
 
-    // ── Array getters (for testing)
+    // Array getters (for testing)
     public static int getMessageCount()         { return messageCount; }
     public static String getMessageIDAt(int i)  { return messageIDs[i]; }
     public static String getRecipientAt(int i)  { return recipients[i]; }
